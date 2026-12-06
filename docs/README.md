@@ -11,6 +11,11 @@ Start with the four "Start here" docs. Everything else is reference material for
 | [Development Guide](DEVELOPMENT.md) | Running, testing and working on the codebase |
 | [Known Limitations](KNOWN_LIMITATIONS.md) | What FinSent does not do, stated up front |
 
+## Project report and presentation
+
+- Project report: [PDF](project-report/FinSent_Project_Report.pdf), [Word](project-report/FinSent_Project_Report.docx)
+- Presentation: [PDF](presentation/FinSent_Presentation.pdf), [PowerPoint](presentation/FinSent_Presentation.pptx)
+
 ## Setup and configuration
 
 - [macOS Setup](SETUP_MACOS.md), [Windows Setup](SETUP_WINDOWS.md)
