@@ -112,6 +112,14 @@ class ResearchCohort:
     exclusion_counts: dict[str, int]
     coverage_summary: dict[str, Any]
     fingerprint: str
+    exclusions_by_symbol: dict[str, dict[str, int]] = field(default_factory=dict)
+
+    @property
+    def fully_excluded_symbols(self) -> list[str]:
+        """Requested symbols that contributed no eligible sample, so a drop-out is never silent."""
+        eligible = {sample.instrument.ticker for sample in self.samples if sample.status == ResearchArticleStatus.ELIGIBLE}
+        requested = {item.upper().replace(".NS", "").replace(".BO", "").split(":")[-1] for item in self.config.symbols}
+        return sorted((requested | set(self.exclusions_by_symbol)) - eligible)
 
 
 class LocalResearchArticleImporter:
@@ -135,7 +143,7 @@ class LocalResearchArticleImporter:
         imported = 0
         if not config.dry_run:
             for item in valid_rows:
-                if self._existing(item["dedupe_hash"], item["url"]) is not None:
+                if self._existing(item["dedupe_hash"], item["url"], config.dataset_id) is not None:
                     duplicates += 1
                     continue
                 article = NewsArticle(**item)
@@ -192,6 +200,7 @@ class LocalResearchArticleImporter:
             "source_provider": config.source_name,
             "leaf_provider": config.default_provider,
             "data_mode": "HISTORICAL_IMPORT",
+            "dataset_id": config.dataset_id,
             "publisher": source,
             "original_url": url,
             "canonical_url": url.lower(),
@@ -213,10 +222,13 @@ class LocalResearchArticleImporter:
             "parse_status": _clean_text(row.get("parse_status")) or "imported",
         }, None
 
-    def _existing(self, dedupe_hash: str, url: str) -> NewsArticle | None:
+    def _existing(self, dedupe_hash: str, url: str, dataset_id: str) -> NewsArticle | None:
         return self.session.execute(
             select(NewsArticle)
-            .where((NewsArticle.dedupe_hash == dedupe_hash) | (NewsArticle.url == url))
+            .where(
+                NewsArticle.dataset_id == dataset_id,
+                (NewsArticle.dedupe_hash == dedupe_hash) | (NewsArticle.url == url),
+            )
             .limit(1)
         ).scalar_one_or_none()
 
@@ -226,10 +238,17 @@ class ResearchCoverageAnalyzer:
         self.session = session
         self.event_service = EventStudyServiceV2(session=session)
 
-    def coverage_for_article(self, article: NewsArticle, symbol: SymbolRecord, horizons: list[str]) -> dict[str, CoverageByHorizon]:
+    def coverage_for_article(
+        self,
+        article: NewsArticle,
+        symbol: SymbolRecord,
+        horizons: list[str],
+        *,
+        dataset_id: str | None = None,
+    ) -> dict[str, CoverageByHorizon]:
         from finsent.app.database.repository import PriceRepository
 
-        price_df = PriceRepository(self.session).list_price_df(symbol.ticker)
+        price_df = PriceRepository(self.session).list_price_df(symbol.ticker, dataset_id=dataset_id)
         if price_df.empty:
             return {EventStudyHorizon.parse(h).label: CoverageByHorizon(EventStudyHorizon.parse(h).label, False, "NO_PRICE_COVERAGE") for h in horizons}
         study_input = self.event_service.build_input(
@@ -262,6 +281,13 @@ class ResearchCohortBuilder:
         rows = self._candidate_articles(config)
         samples: list[ResearchCohortSample] = []
         exclusions: dict[str, int] = {}
+        by_symbol: dict[str, dict[str, int]] = {}
+
+        def exclude(ticker: str, reason: str) -> None:
+            exclusions[reason] = exclusions.get(reason, 0) + 1
+            counts = by_symbol.setdefault(ticker, {})
+            counts[reason] = counts.get(reason, 0) + 1
+
         seen: set[str] = set()
         for article in rows:
             symbol = self._symbol(article)
@@ -277,15 +303,19 @@ class ResearchCohortBuilder:
                 reasons.append(ResearchCohortExclusion.MISSING_TIMESTAMP)
             if reasons:
                 for reason in reasons:
-                    exclusions[reason] = exclusions.get(reason, 0) + 1
+                    exclude(article.ticker, reason)
                 continue
             assert symbol is not None
             seen.add(key)
-            coverage = self.coverage.coverage_for_article(article, symbol, config.horizons)
+            coverage = self.coverage.coverage_for_article(article, symbol, config.horizons, dataset_id=config.dataset_id)
             valid_any = any(item.valid for item in coverage.values())
             if not valid_any:
                 reason = ResearchCohortExclusion.NO_PRICE_COVERAGE if all(item.status == "NO_PRICE_COVERAGE" for item in coverage.values()) else ResearchCohortExclusion.INVALID_EVENT_STUDY
-                exclusions[reason] = exclusions.get(reason, 0) + 1
+                exclude(article.ticker, reason)
+                for item in coverage.values():
+                    status_key = f"{reason}:{item.horizon}:{item.status}"
+                    counts = by_symbol[article.ticker]
+                    counts[status_key] = counts.get(status_key, 0) + 1
             split = "HOLDOUT" if config.holdout_start and article.published_at >= config.holdout_start else "DEVELOPMENT"
             status = ResearchArticleStatus.ELIGIBLE if valid_any else ResearchArticleStatus.PARTIALLY_ELIGIBLE
             samples.append(
@@ -311,12 +341,15 @@ class ResearchCohortBuilder:
             exclusion_counts=exclusions,
             coverage_summary=self._coverage_summary(capped, config.horizons),
             fingerprint="",
+            exclusions_by_symbol=by_symbol,
         )
         cohort.fingerprint = cohort_fingerprint(cohort)
         return cohort
 
     def _candidate_articles(self, config: ResearchCohortConfig) -> list[NewsArticle]:
         stmt = select(NewsArticle).order_by(NewsArticle.published_at.asc(), NewsArticle.id.asc())
+        if config.dataset_id:
+            stmt = stmt.where(NewsArticle.dataset_id == config.dataset_id)
         if config.start_date:
             stmt = stmt.where(NewsArticle.published_at >= config.start_date)
         if config.end_date:

@@ -1233,7 +1233,7 @@ def _latest_research_signal_meta(session, symbol: SymbolRecord) -> dict[str, obj
             "live_v2_components": live_components,
             "v2_component_lines": _v2_component_lines(live_components),
             "explanation_bullets": [
-                f"LIVE SIGNAL V2: label {(latest_v2.label or 'neutral').upper()}, score {float(latest_v2.final_score or 0.0):+.3f}, confidence {float(latest_v2.confidence or 0.0):.3f}.",
+                f"LIVE SIGNAL V2: label {(latest_v2.label or 'neutral').upper()}, score {float(latest_v2.final_score or 0.0):+.3f}, reliability score {float(latest_v2.confidence or 0.0):.3f}.",
                 latest_v2.explanation or "Live Signal V2 was computed from current news, market momentum, volume, reliability, and freshness where available.",
                 *_v2_component_lines(live_components),
             ],
@@ -1332,15 +1332,15 @@ def _parse_signal_components(row: SignalRun | None) -> list[dict[str, object]]:
 
 def _research_signal_lines(active: SignalRun, v2: SignalRun | None, v21: SignalRun | None, components: list[dict[str, object]]) -> list[str]:
     lines = [
-        f"HISTORICAL RESEARCH SIGNAL: Signal V1 {active.engine_version} generated {active.generated_at:%Y-%m-%d} with label {(active.label or 'neutral').upper()}, score {float(active.final_score or 0.0):+.3f}, confidence {float(active.confidence or 0.0):.3f}.",
+        f"HISTORICAL RESEARCH SIGNAL: Signal V1 {active.engine_version} generated {active.generated_at:%Y-%m-%d} with label {(active.label or 'neutral').upper()}, score {float(active.final_score or 0.0):+.3f}, reliability score {float(active.confidence or 0.0):.3f}.",
     ]
     if v2 is not None:
         lines.append(
-            f"RESEARCH V2.0: label {(v2.label or 'neutral').upper()}, score {float(v2.final_score or 0.0):+.3f}, confidence {float(v2.confidence or 0.0):.3f}; not promoted to live/default."
+            f"RESEARCH V2.0: label {(v2.label or 'neutral').upper()}, score {float(v2.final_score or 0.0):+.3f}, reliability score {float(v2.confidence or 0.0):.3f}; not promoted to live/default."
         )
     if v21 is not None:
         lines.append(
-            f"V2.1 is an UNPROMOTED RESEARCH CANDIDATE: label {(v21.label or 'neutral').upper()}, score {float(v21.final_score or 0.0):+.3f}, confidence {float(v21.confidence or 0.0):.3f}."
+            f"V2.1 is an UNPROMOTED RESEARCH CANDIDATE: label {(v21.label or 'neutral').upper()}, score {float(v21.final_score or 0.0):+.3f}, reliability score {float(v21.confidence or 0.0):.3f}."
         )
     for component in components[:3]:
         name = str(component.get("name") or "component").replace("_", " ").title()
@@ -1891,7 +1891,7 @@ def build_ai_explanation(focus_ticker: str, news_df: pd.DataFrame, compare_df: p
             f"{get_company_name(focus_ticker)} has no stored headlines inside the selected research window.",
             f"The workspace is operating in {mode.lower()} mode, with quote quality marked {quality}.",
             f"{exchange} selections may still show live quotes even when bar overlap analysis is not available.",
-            "Signal confidence is intentionally labeled as historical when the app cannot ground the move in live provider data.",
+            "Signal reliability score is intentionally labeled as historical when the app cannot ground the move in live provider data.",
         ]
 
     avg_sentiment = float(ticker_news["sentiment_score"].mean())
@@ -2812,9 +2812,9 @@ def build_buy_readout(focus_ticker: str, compare_df: pd.DataFrame) -> html.Div:
         tone = f"{focus_ticker} is better treated as a watchlist name until the signal strengthens."
 
     confidence_text = (
-        f"Signal confidence is {confidence:.0f}%"
+        f"Signal reliability score is {confidence:.0f}%"
         if pd.notna(confidence) and confidence > 0
-        else "Signal confidence is still limited"
+        else "Signal reliability score is still limited"
     )
     support_line = (
         f"{confidence_text}, with mode {mode}, quote quality {quote_quality}, news quality {news_quality}, "

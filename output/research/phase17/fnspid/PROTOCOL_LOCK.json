@@ -1,0 +1,216 @@
+{
+  "locked_at": "2026-12-16T00:43:25.773085+00:00",
+  "protocol": {
+    "config": {
+      "cuts": [
+        "2019-01-01",
+        "2020-01-01",
+        "2021-01-01",
+        "2022-01-01",
+        "2023-01-01"
+      ],
+      "dev": [
+        "2016-07-01",
+        "2023-03-31"
+      ],
+      "horizons": [
+        "1d",
+        "3d",
+        "5d"
+      ],
+      "keys": [
+        "ticker",
+        "session"
+      ],
+      "test": [
+        "2023-04-03",
+        "2023-12-31"
+      ]
+    },
+    "data_sha256": {
+      "fnspid_dev.parquet": "3327d11450f3b6aefd9c695b01a830dbdcfbd2797016fd1f2f92dca2a5e2f783",
+      "fnspid_dev_vectors.npy": "1e9d9eaead26a87255503b9664cee6e94d920ab417ae396992aec0b8d3ae1fb4",
+      "fnspid_finbert.parquet": "90e35c4c71ee298a1206b365a8ad2fc0596dcb4fe2b2b93044e62a7d69c01351",
+      "fnspid_raw.parquet": "74dd72f37a130715f85f66d7ec41efc63909ee43255fdd360774c0023a3799e9",
+      "fnspid_test_features.parquet": "99fb461ed0624a6e1c247eb1ed721118666affa88c7432937b1724e1eeef9c69",
+      "fnspid_test_labels.parquet": "56a38c4b0d50b35ad51461d40d691cdaa9dc3e18e9a3f55ea04279531c3c3bc6",
+      "fnspid_test_vectors.npy": "42ec7db594d5adf49abb04751ad75d9b80ae995fd6f3e21ed4817474d86e059d"
+    },
+    "embedding_revision": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "evaluations_allowed": 1,
+    "feature_sets": {
+      "full": [
+        "n_articles",
+        "score_mean",
+        "score_min",
+        "score_max",
+        "score_sum",
+        "roundup_share",
+        "ev_earnings",
+        "ev_guidance",
+        "ev_upgrade",
+        "ev_downgrade",
+        "ev_deal",
+        "ev_legal",
+        "ev_capital",
+        "ev_product",
+        "ev_price_recap",
+        "ev_options",
+        "fresh_score",
+        "novelty_max",
+        "novelty_mean",
+        "prior_7d",
+        "burst",
+        "targeted_score",
+        "n_targeted",
+        "mom_1d",
+        "mom_5d",
+        "mom_20d",
+        "abs_1d",
+        "volume_ratio",
+        "mkt_1d",
+        "mkt_5d",
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol"
+      ],
+      "momentum_only": [
+        "mom_1d",
+        "mom_5d",
+        "mom_20d",
+        "abs_1d",
+        "volume_ratio",
+        "mkt_1d",
+        "mkt_5d",
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol"
+      ],
+      "news_only": [
+        "n_articles",
+        "score_mean",
+        "score_min",
+        "score_max",
+        "score_sum",
+        "roundup_share",
+        "ev_earnings",
+        "ev_guidance",
+        "ev_upgrade",
+        "ev_downgrade",
+        "ev_deal",
+        "ev_legal",
+        "ev_capital",
+        "ev_product",
+        "ev_price_recap",
+        "ev_options"
+      ],
+      "news_plus_momentum": [
+        "n_articles",
+        "score_mean",
+        "score_min",
+        "score_max",
+        "score_sum",
+        "roundup_share",
+        "ev_earnings",
+        "ev_guidance",
+        "ev_upgrade",
+        "ev_downgrade",
+        "ev_deal",
+        "ev_legal",
+        "ev_capital",
+        "ev_product",
+        "ev_price_recap",
+        "ev_options",
+        "mom_1d",
+        "mom_5d",
+        "mom_20d",
+        "abs_1d",
+        "volume_ratio",
+        "mkt_1d",
+        "mkt_5d",
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol"
+      ],
+      "volatility_only": [
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol"
+      ]
+    },
+    "impact_threshold": 0.02,
+    "interval": "95% bootstrap over calendar weeks, 1000 draws",
+    "primary_endpoints": {
+      "direction": "AUC and accuracy minus development-majority accuracy",
+      "impact": "AUC, and AUC gain over volatility_only",
+      "reaction": "FinBERT sign vs same-day abnormal return; association, not a forecast"
+    },
+    "provenance": {
+      "code_sha256": {
+        "finsent/app/services/phase17_data.py": "e461f545342188d6269033f9aff9d0ab76040f9c44a1f7b62ac899d1dff0e63b",
+        "finsent/app/services/phase17_model.py": "0b1dd9d62f4fcd96e16399a7c3d15daee4dcf2c56a8cc8f4c5a37547cf1fdc8e",
+        "finsent/scripts/run_phase17_research.py": "3ebb17dd65ac245fb8002194286cbcdf6cc441a0d3032961fa23ad04f9562848"
+      },
+      "git": {
+        "branch": "main",
+        "commit": "cfe4f92c980f61039ad41d536a4c621a5754a81b",
+        "uncommitted_changes": true
+      },
+      "model": {
+        "name": "ProsusAI/finbert",
+        "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
+      },
+      "packages": {
+        "numpy": "2.2.4",
+        "pandas": "2.2.3",
+        "pyarrow": "19.0.1",
+        "scikit-learn": "1.6.1",
+        "torch": "2.6.0",
+        "transformers": "4.49.0"
+      },
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "python": "3.12.16"
+    },
+    "selected": {
+      "direction": {
+        "candidate": "logistic_text",
+        "development_ablation_auc": {
+          "full": 0.5109172015874452,
+          "momentum_only": 0.5033061578575879,
+          "news_only": 0.5086342517068834,
+          "news_plus_momentum": 0.510766926356023,
+          "volatility_only": 0.503612440913959
+        },
+        "development_auc": 0.5090145288710889,
+        "development_base_rate": 0.505670507752264,
+        "horizon": "5d",
+        "platt": [
+          0.27240520791091843,
+          -0.010071213178210076
+        ]
+      },
+      "impact": {
+        "candidate": "boosted_small",
+        "development_ablation_auc": {
+          "full": 0.7787899318343032,
+          "momentum_only": 0.7713624136108697,
+          "news_only": 0.5725356381701155,
+          "news_plus_momentum": 0.7760131370193747,
+          "volatility_only": 0.7365562922087577
+        },
+        "development_auc": 0.765329715239891,
+        "development_base_rate": 0.09655283595480416,
+        "horizon": "1d",
+        "platt": [
+          1.023279903932541,
+          0.15816811606023978
+        ]
+      }
+    },
+    "study": "fnspid"
+  },
+  "sha256": "cf7861bfb6deb985352dab377b2ff8b965982f775087392ec4ad65832bd378d9"
+}

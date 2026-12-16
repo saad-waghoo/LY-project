@@ -1,0 +1,36 @@
+{
+  "direction": {
+    "horizon": "5d",
+    "candidate": "logistic_text",
+    "platt": [
+      0.27240520791091843,
+      -0.010071213178210076
+    ],
+    "development_base_rate": 0.505670507752264,
+    "development_auc": 0.5090145288710889,
+    "development_ablation_auc": {
+      "news_only": 0.5086342517068834,
+      "momentum_only": 0.5033061578575879,
+      "news_plus_momentum": 0.510766926356023,
+      "full": 0.5109172015874452,
+      "volatility_only": 0.503612440913959
+    }
+  },
+  "impact": {
+    "horizon": "1d",
+    "candidate": "boosted_small",
+    "platt": [
+      1.023279903932541,
+      0.15816811606023978
+    ],
+    "development_base_rate": 0.09655283595480416,
+    "development_auc": 0.765329715239891,
+    "development_ablation_auc": {
+      "news_only": 0.5725356381701155,
+      "momentum_only": 0.7713624136108697,
+      "news_plus_momentum": 0.7760131370193747,
+      "full": 0.7787899318343032,
+      "volatility_only": 0.7365562922087577
+    }
+  }
+}

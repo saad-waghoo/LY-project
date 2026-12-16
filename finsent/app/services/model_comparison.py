@@ -248,6 +248,8 @@ class ArticleSelectionService:
 
     def select_articles(self, config: ModelComparisonConfig) -> SelectionSummary:
         stmt = select(NewsArticle).order_by(NewsArticle.published_at.asc(), NewsArticle.id.asc())
+        if config.dataset_id:
+            stmt = stmt.where(NewsArticle.dataset_id == config.dataset_id)
         if config.start_date is not None:
             stmt = stmt.where(NewsArticle.published_at >= config.start_date)
         if config.end_date is not None:
@@ -476,7 +478,7 @@ class GeminiFinBertExperimentRunner:
         return None
 
     def _event_results(self, article: SelectedArticle, config: ModelComparisonConfig, experiment_id: int | None, persist: bool) -> dict[str, EventStudyResultV2]:
-        price_df = PriceRepository(self.session).list_price_df(article.instrument.ticker)
+        price_df = PriceRepository(self.session).list_price_df(article.instrument.ticker, dataset_id=config.dataset_id)
         if price_df.empty:
             return {}
         study_input = self.event_service.build_input(
@@ -494,7 +496,7 @@ class GeminiFinBertExperimentRunner:
     def _dry_run_event_coverage(self, articles: list[SelectedArticle], config: ModelComparisonConfig) -> dict[str, Any]:
         coverage = {EventStudyHorizon.parse(value).label: {"valid": 0, "invalid": 0, "missing_market_data": 0} for value in config.horizons}
         for article in articles:
-            price_df = PriceRepository(self.session).list_price_df(article.instrument.ticker)
+            price_df = PriceRepository(self.session).list_price_df(article.instrument.ticker, dataset_id=config.dataset_id)
             if price_df.empty:
                 for item in coverage.values():
                     item["missing_market_data"] += 1

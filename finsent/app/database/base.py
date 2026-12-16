@@ -78,6 +78,7 @@ def _ensure_indexes(bind: Engine) -> None:
         ("ix_quote_snapshots_data_mode", "quote_snapshots", "data_mode"),
         ("ix_signal_snapshots_instrument_id", "signal_snapshots", "instrument_id"),
         ("ix_price_bars_instrument_id", "price_bars", "instrument_id"),
+        ("ix_news_articles_dataset_id", "news_articles", "dataset_id"),
         ("ix_price_bars_dataset_id", "price_bars", "dataset_id"),
     ]
     with bind.begin() as connection:
@@ -140,6 +141,7 @@ def apply_sqlite_migrations(bind: Engine | None = None) -> None:
             "source_provider": "VARCHAR(64)",
             "leaf_provider": "VARCHAR(64)",
             "data_mode": "VARCHAR(32)",
+            "dataset_id": "VARCHAR(128)",
             "publisher": "VARCHAR(128)",
             "canonical_url": "VARCHAR(1024)",
             "original_url": "VARCHAR(1024)",

@@ -17,6 +17,7 @@ from finsent.app.services.symbol_registry import SymbolRecord
 ENGINE_NAME_V2 = "finsent_composite"
 ENGINE_VERSION_V2 = "2.0"
 ENGINE_VERSION_V2_1_RESEARCH = "2.1-research"
+ENGINE_VERSION_V2_2 = "2.2"
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,9 +33,14 @@ class SignalEngineV2Config:
     max_news_age_hours: float = 72.0
     min_news_recency_weight: float = 0.20
     wide_spread_threshold: float = 0.01
+    # V2.0 attenuated every score with fixed defaults when liquidity, freshness or
+    # data-quality inputs were missing. V2.2 leaves missing inputs out instead.
+    skip_unavailable_reliability: bool = False
+    engine_version: str = ENGINE_VERSION_V2
 
 
 V2_0_CONFIG = SignalEngineV2Config()
+V2_2_CONFIG = SignalEngineV2Config(skip_unavailable_reliability=True, engine_version=ENGINE_VERSION_V2_2)
 
 
 def validate_signal_v2_config(config: SignalEngineV2Config) -> None:
@@ -143,16 +149,19 @@ class SignalEngineV2:
         freshness_component = self.freshness_component(signal_input)
         quality_component = self.data_quality_component(signal_input)
         reliability_components = [liquidity_component, freshness_component, quality_component]
-        attenuation = self._attenuation(reliability_components)
+        scored_reliability = reliability_components
+        if self.config.skip_unavailable_reliability:
+            scored_reliability = [component for component in reliability_components if component.available]
+        attenuation = self._attenuation(scored_reliability)
         final_score = clamp(raw_score * attenuation)
-        confidence = self._confidence(final_score, available_directional, reliability_components)
+        confidence = self._confidence(final_score, available_directional, scored_reliability)
         all_components = directional_components + reliability_components
         warnings = self._warnings(signal_input, reliability_components, missing_inputs)
         mode = self._mode(news_component, momentum_component)
         explanation, supporting, opposing = self._explain(final_score, all_components, warnings, missing_inputs)
         return SignalResultV2(
             engine_name=ENGINE_NAME_V2,
-            engine_version=ENGINE_VERSION_V2,
+            engine_version=self.config.engine_version,
             final_score=final_score,
             label=score_label(final_score, self.config),
             confidence=confidence,

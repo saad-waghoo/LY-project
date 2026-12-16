@@ -1,0 +1,224 @@
+{
+  "locked_at": "2026-12-16T00:43:25.896649+00:00",
+  "protocol": {
+    "config": {
+      "cuts": [
+        "2026-06-15",
+        "2026-07-01",
+        "2026-07-15",
+        "2026-08-01",
+        "2026-08-15"
+      ],
+      "dev": [
+        "2026-04-29",
+        "2026-08-31"
+      ],
+      "horizons": [
+        "1h",
+        "close",
+        "1d",
+        "3d"
+      ],
+      "keys": [
+        "ticker",
+        "session",
+        "entry_at"
+      ],
+      "test": [
+        "2026-09-01",
+        "2026-12-15"
+      ]
+    },
+    "data_sha256": {
+      "alpaca_dev.parquet": "1a953bb51f41c32c200ed23d53eec62ad0edae43a06eb66ddbf67bcd37293300",
+      "alpaca_dev_vectors.npy": "a61c396600c7e9141af8b932bf4aff1e07150191731580a98cba329867489ade",
+      "alpaca_finbert.parquet": "498a8d864082c7f480cc1b15cfba76efc0362be3719b369e405a64e13fa88b61",
+      "alpaca_news.parquet": "22aa0a53695efc4d3e0633aa2fc060b9f625cd2de14e3a9c1a56445d026eabf7",
+      "alpaca_test_features.parquet": "a5bfade82a55b4791e9788ca35eb0ad5035f1ba49949a33c772120a3a6d2a465",
+      "alpaca_test_labels.parquet": "6df4e94d9c5e9bade72168d3bdb2c498345c3593f5eac8f8edf149af0695ed08",
+      "alpaca_test_vectors.npy": "ea6c9e303f0e08e8dd0f1aaa5ad07682a88fbfe4f6345c05f285c23a21e7a9eb"
+    },
+    "embedding_revision": {
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "evaluations_allowed": 1,
+    "feature_sets": {
+      "full": [
+        "n_articles",
+        "score_mean",
+        "score_min",
+        "score_max",
+        "score_sum",
+        "roundup_share",
+        "ev_earnings",
+        "ev_guidance",
+        "ev_upgrade",
+        "ev_downgrade",
+        "ev_deal",
+        "ev_legal",
+        "ev_capital",
+        "ev_product",
+        "ev_price_recap",
+        "ev_options",
+        "fresh_score",
+        "novelty_max",
+        "novelty_mean",
+        "prior_7d",
+        "burst",
+        "targeted_score",
+        "n_targeted",
+        "mom_1d",
+        "mom_5d",
+        "mom_20d",
+        "abs_1d",
+        "volume_ratio",
+        "mkt_1d",
+        "mkt_5d",
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol",
+        "since_close",
+        "minute"
+      ],
+      "momentum_only": [
+        "mom_1d",
+        "mom_5d",
+        "mom_20d",
+        "abs_1d",
+        "volume_ratio",
+        "mkt_1d",
+        "mkt_5d",
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol",
+        "since_close",
+        "minute"
+      ],
+      "news_only": [
+        "n_articles",
+        "score_mean",
+        "score_min",
+        "score_max",
+        "score_sum",
+        "roundup_share",
+        "ev_earnings",
+        "ev_guidance",
+        "ev_upgrade",
+        "ev_downgrade",
+        "ev_deal",
+        "ev_legal",
+        "ev_capital",
+        "ev_product",
+        "ev_price_recap",
+        "ev_options"
+      ],
+      "news_plus_momentum": [
+        "n_articles",
+        "score_mean",
+        "score_min",
+        "score_max",
+        "score_sum",
+        "roundup_share",
+        "ev_earnings",
+        "ev_guidance",
+        "ev_upgrade",
+        "ev_downgrade",
+        "ev_deal",
+        "ev_legal",
+        "ev_capital",
+        "ev_product",
+        "ev_price_recap",
+        "ev_options",
+        "mom_1d",
+        "mom_5d",
+        "mom_20d",
+        "abs_1d",
+        "volume_ratio",
+        "mkt_1d",
+        "mkt_5d",
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol",
+        "since_close",
+        "minute"
+      ],
+      "volatility_only": [
+        "vol_20d",
+        "vol_60d",
+        "mkt_vol"
+      ]
+    },
+    "impact_threshold": 0.02,
+    "interval": "95% bootstrap over calendar weeks, 1000 draws",
+    "primary_endpoints": {
+      "direction": "AUC and accuracy minus development-majority accuracy",
+      "impact": "AUC, and AUC gain over volatility_only",
+      "reaction": "FinBERT sign vs same-day abnormal return; association, not a forecast"
+    },
+    "provenance": {
+      "code_sha256": {
+        "finsent/app/services/phase17_data.py": "e461f545342188d6269033f9aff9d0ab76040f9c44a1f7b62ac899d1dff0e63b",
+        "finsent/app/services/phase17_model.py": "0b1dd9d62f4fcd96e16399a7c3d15daee4dcf2c56a8cc8f4c5a37547cf1fdc8e",
+        "finsent/scripts/run_phase17_research.py": "3ebb17dd65ac245fb8002194286cbcdf6cc441a0d3032961fa23ad04f9562848"
+      },
+      "git": {
+        "branch": "main",
+        "commit": "cfe4f92c980f61039ad41d536a4c621a5754a81b",
+        "uncommitted_changes": true
+      },
+      "model": {
+        "name": "ProsusAI/finbert",
+        "revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031"
+      },
+      "packages": {
+        "numpy": "2.2.4",
+        "pandas": "2.2.3",
+        "pyarrow": "19.0.1",
+        "scikit-learn": "1.6.1",
+        "torch": "2.6.0",
+        "transformers": "4.49.0"
+      },
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "python": "3.12.16"
+    },
+    "selected": {
+      "direction": {
+        "candidate": "boosted_small",
+        "development_ablation_auc": {
+          "full": 0.507251419242061,
+          "momentum_only": 0.5014495785354015,
+          "news_only": 0.500730439786707,
+          "news_plus_momentum": 0.5039239848902717,
+          "volatility_only": 0.5072277151144571
+        },
+        "development_auc": 0.5088902626444224,
+        "development_base_rate": 0.49848132928354477,
+        "horizon": "1h",
+        "platt": [
+          0.11787123790433011,
+          -0.015528766581343317
+        ]
+      },
+      "impact": {
+        "candidate": "logistic_text",
+        "development_ablation_auc": {
+          "full": 0.6795979997339903,
+          "momentum_only": 0.6805597592119634,
+          "news_only": 0.6211839902907296,
+          "news_plus_momentum": 0.6817193560962267,
+          "volatility_only": 0.661108989917097
+        },
+        "development_auc": 0.6945048320720786,
+        "development_base_rate": 0.3140458617386895,
+        "horizon": "1d",
+        "platt": [
+          0.7961836820752242,
+          -0.13621983501193075
+        ]
+      }
+    },
+    "study": "alpaca"
+  },
+  "sha256": "66c5a7a71199e8f12c806d1ec2ef48a82baf2d47b43df77c963304565ef8017e"
+}

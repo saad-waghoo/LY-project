@@ -563,7 +563,7 @@ def create_app(default_ticker: str | None = None) -> dash.Dash:
                 ("Price", "Unavailable" if state.data_mode == DATA_MODE_LOCAL else _format_price(current_price if current_price else None, currency), price_note),
                 ("Window Move", f"{price_change:+.2f}%", "Selected live/recent price window"),
                 ("Signal V1", f"{avg_sentiment:+.2f}", compare_row["mode"].iloc[0] if not compare_row.empty else latest_label),
-                ("Signal Confidence", confidence_value, confidence_note),
+                ("FinBERT Sentiment Confidence", confidence_value, confidence_note),
             ],
             column_size=3,
             class_name="analyst-only",
@@ -729,7 +729,7 @@ def create_app(default_ticker: str | None = None) -> dash.Dash:
                 ("Average Impact", f"{average_impact:.2f}%" if average_impact is not None else "n/a"),
                 ("Highest Positive", f"{highest_positive:.2f}%" if highest_positive is not None else "n/a"),
                 ("Highest Negative", f"{highest_negative:.2f}%" if highest_negative is not None else "n/a"),
-                ("Average Confidence", f"{average_confidence:.0f}%" if average_confidence is not None else "n/a"),
+                ("Average Sentiment Confidence", f"{average_confidence:.0f}%" if average_confidence is not None else "n/a"),
             ]
         )
         return (
@@ -861,7 +861,7 @@ def create_app(default_ticker: str | None = None) -> dash.Dash:
                 ("Top Sentiment", compare_df.sort_values("avg_sentiment", ascending=False)["ticker"].iloc[0] if not compare_df.empty else "n/a", "Highest average headline tone"),
                 ("Leading Return", compare_df.sort_values("pct_change", ascending=False)["ticker"].iloc[0] if not compare_df.empty else "n/a", "Strongest move in the selected live/latest window"),
                 ("News Volume", compare_df.sort_values("news_volume", ascending=False)["ticker"].iloc[0] if not compare_df.empty else "n/a", "Most headline coverage"),
-                ("Confidence", compare_df.sort_values("avg_confidence", ascending=False)["ticker"].iloc[0] if not compare_df.empty else "n/a", "Highest average model confidence"),
+                ("Sentiment Confidence", compare_df.sort_values("avg_confidence", ascending=False)["ticker"].iloc[0] if not compare_df.empty else "n/a", "Highest average model confidence"),
             ],
             column_size=3,
             class_name="analyst-only",

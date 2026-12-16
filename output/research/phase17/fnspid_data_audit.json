@@ -1,0 +1,36 @@
+{
+  "articles": 509013,
+  "observations": 165531,
+  "development": 145625,
+  "test": 19906,
+  "development_stocks": 190,
+  "test_stocks": 151,
+  "development_sessions": 1699,
+  "test_sessions": 188,
+  "stocks_without_observations": [
+    "ABNB",
+    "CB",
+    "COIN",
+    "HON",
+    "HOOD",
+    "ISRG",
+    "KDP",
+    "MRNA",
+    "PLTR",
+    "RIVN",
+    "RTX",
+    "SNOW",
+    "SPGI",
+    "WBD",
+    "XYZ"
+  ],
+  "dropped_for_missing_price_history": {
+    "CRWD": 31,
+    "DELL": 30,
+    "DDOG": 25,
+    "ZS": 15,
+    "SNOW": 12,
+    "NET": 10
+  },
+  "articles_per_observation": 3.050220200445838
+}

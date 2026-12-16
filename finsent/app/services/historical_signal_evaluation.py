@@ -156,7 +156,7 @@ class HistoricalSignalEvaluator:
 
     def _evaluate_v2(self, sample: ResearchCohortSample, config: HistoricalSignalEvaluationConfig, experiment_id: int | None, persist: bool) -> SignalOutcomeRecord:
         pairs = self._past_article_pairs(sample, config)
-        price_df = self._past_price_bars(sample)
+        price_df = self._past_price_bars(sample, config.cohort.dataset_id)
         signal_input = SignalInputV2(
             instrument=sample.instrument,
             evaluation_timestamp=sample.published_at,
@@ -208,7 +208,7 @@ class HistoricalSignalEvaluator:
         experiment_id: int | None,
     ) -> SignalOutcomeRecord:
         outcomes: dict[str, dict[str, Any]] = {}
-        price_df = PriceRepository(self.session).list_price_df(sample.instrument.ticker)
+        price_df = PriceRepository(self.session).list_price_df(sample.instrument.ticker, dataset_id=config.cohort.dataset_id)
         if not price_df.empty:
             study_input = self.event_service.build_input(
                 instrument=sample.instrument,
@@ -249,20 +249,19 @@ class HistoricalSignalEvaluator:
 
     def _past_article_pairs(self, sample: ResearchCohortSample, config: HistoricalSignalEvaluationConfig) -> list[tuple[NormalizedNewsArticle, ArticleAnalysis]]:
         start = sample.published_at - timedelta(hours=config.news_lookback_hours)
-        rows = self.session.execute(
-            select(NewsArticle)
-            .where(
-                NewsArticle.ticker == sample.instrument.ticker,
-                NewsArticle.exchange == sample.instrument.exchange,
-                NewsArticle.published_at <= sample.published_at,
-                NewsArticle.published_at >= start,
-            )
-            .order_by(NewsArticle.published_at.asc(), NewsArticle.id.asc())
-        ).scalars().all()
+        stmt = select(NewsArticle).where(
+            NewsArticle.ticker == sample.instrument.ticker,
+            NewsArticle.exchange == sample.instrument.exchange,
+            NewsArticle.published_at <= sample.published_at,
+            NewsArticle.published_at >= start,
+        )
+        if config.cohort.dataset_id:
+            stmt = stmt.where(NewsArticle.dataset_id == config.cohort.dataset_id)
+        rows = self.session.execute(stmt.order_by(NewsArticle.published_at.asc(), NewsArticle.id.asc())).scalars().all()
         return [(article_to_normalized(row), article_to_analysis(row, config.sentiment_source)) for row in rows]
 
-    def _past_price_bars(self, sample: ResearchCohortSample) -> pd.DataFrame:
-        price_df = PriceRepository(self.session).list_price_df(sample.instrument.ticker)
+    def _past_price_bars(self, sample: ResearchCohortSample, dataset_id: str | None = None) -> pd.DataFrame:
+        price_df = PriceRepository(self.session).list_price_df(sample.instrument.ticker, dataset_id=dataset_id)
         if price_df.empty:
             return price_df
         work = price_df.copy()

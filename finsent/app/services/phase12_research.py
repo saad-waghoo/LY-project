@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import datetime, time
 from hashlib import sha256
 import csv
 import io
@@ -423,7 +423,10 @@ class YahooChartDailyPriceAcquirer:
             close = _list_get(quote.get("close"), index)
             if close is None:
                 continue
-            ts = pd.to_datetime(raw_ts, unit="s", utc=True).to_pydatetime().replace(tzinfo=None)
+            # Yahoo stamps a daily bar at the session open, but its close is only known at 16:00 ET.
+            # Stamping it at the open let same-day articles see that day's close.
+            session_date = pd.to_datetime(raw_ts, unit="s", utc=True).tz_convert("America/New_York").date()
+            ts = pd.Timestamp(datetime.combine(session_date, time(16, 0)), tz="America/New_York").tz_convert("UTC").tz_localize(None).to_pydatetime()
             rows.append(
                 {
                     "timestamp": ts,

@@ -1,0 +1,305 @@
+{
+  "protocol_sha256": "66c5a7a71199e8f12c806d1ec2ef48a82baf2d47b43df77c963304565ef8017e",
+  "reaction_association": {
+    "any_opinion": {
+      "accuracy": 0.5111641915048292,
+      "accuracy_ci": [
+        0.49430070657673736,
+        0.5271702770860592
+      ],
+      "auc": 0.5233043868894349,
+      "balanced_accuracy": 0.51822380075287,
+      "best_constant_accuracy": 0.5128258386125246,
+      "big_move_accuracy": 0.5401387512388504,
+      "big_move_n": 2018,
+      "n": 9629
+    },
+    "eligible": 12268,
+    "strong_opinion": {
+      "accuracy": 0.5146763168476075,
+      "accuracy_ci": [
+        0.49468980990013367,
+        0.5315473318746713
+      ],
+      "auc": 0.5307289689023249,
+      "balanced_accuracy": 0.5209399727199469,
+      "best_constant_accuracy": 0.5128669079211902,
+      "big_move_accuracy": 0.561284046692607,
+      "big_move_n": 1028,
+      "n": 4974
+    }
+  },
+  "study": "alpaca",
+  "tasks": {
+    "direction": {
+      "accuracy_gain_ci": [
+        -0.011177024607656762,
+        -7.942778465190336e-05
+      ],
+      "accuracy_gain_over_majority": -0.005423413651506892,
+      "auc_gain_over_momentum_only": -0.0003110309175974324,
+      "auc_gain_over_momentum_only_ci": [
+        -0.008980054914888886,
+        0.010198679163980191
+      ],
+      "auc_gain_over_news_only": -0.013621318945006622,
+      "auc_gain_over_news_only_ci": [
+        -0.024365861904593087,
+        -0.0014468196824010359
+      ],
+      "auc_gain_over_volatility_only": -0.015338871163393608,
+      "auc_gain_over_volatility_only_ci": [
+        -0.02498795869891153,
+        -0.004851988423517589
+      ],
+      "candidate": "boosted_small",
+      "finbert_only_rule": {
+        "accuracy": 0.49990143899073525,
+        "n_with_opinion": 10146
+      },
+      "horizon": "1h",
+      "models": {
+        "full": {
+          "accuracy": 0.5050747656310529,
+          "auc": 0.4869492647270425,
+          "auc_ci": [
+            0.478592929546363,
+            0.49497154633863655
+          ],
+          "average_precision": 0.48369909984154563,
+          "balanced_accuracy": 0.49674197035540013,
+          "balanced_accuracy_at_prior": 0.4942535668746019,
+          "base_rate": 0.48950182071744014,
+          "best_constant_accuracy": 0.5104981792825598,
+          "brier": 0.250032435424454,
+          "brier_prior": 0.24997041980583995,
+          "ece": 0.0144867680153134,
+          "macro_f1": 0.40664133465174956,
+          "majority_accuracy": 0.5104981792825598,
+          "n": 12907,
+          "top_decile_accuracy": 0.48412083656080557,
+          "top_decile_hit_rate": 0.4740511231603408
+        },
+        "momentum_only": {
+          "accuracy": 0.4940729836522817,
+          "auc": 0.4872602956446399,
+          "auc_ci": [
+            0.4766259552404542,
+            0.49720617415486806
+          ],
+          "average_precision": 0.48392146606124214,
+          "balanced_accuracy": 0.49218658530474524,
+          "balanced_accuracy_at_prior": 0.49088494205355643,
+          "base_rate": 0.48950182071744014,
+          "best_constant_accuracy": 0.5104981792825598,
+          "brier": 0.2521190222496041,
+          "brier_prior": 0.24997041980583995,
+          "ece": 0.04007721126468792,
+          "macro_f1": 0.48894419556775814,
+          "majority_accuracy": 0.5104981792825598,
+          "n": 12907,
+          "top_decile_accuracy": 0.4972889233152595,
+          "top_decile_hit_rate": 0.4786986831913246
+        },
+        "news_only": {
+          "accuracy": 0.5031378321840861,
+          "auc": 0.5005705836720491,
+          "auc_ci": [
+            0.4900386111801031,
+            0.5117179528339582
+          ],
+          "average_precision": 0.4888501995760603,
+          "balanced_accuracy": 0.502578556325542,
+          "balanced_accuracy_at_prior": 0.5027288591098645,
+          "base_rate": 0.48950182071744014,
+          "best_constant_accuracy": 0.5104981792825598,
+          "brier": 0.250802354836736,
+          "brier_prior": 0.24997041980583995,
+          "ece": 0.023854725668218064,
+          "macro_f1": 0.5024497047969675,
+          "majority_accuracy": 0.5104981792825598,
+          "n": 12907,
+          "top_decile_accuracy": 0.4949651432997676,
+          "top_decile_hit_rate": 0.4807098765432099
+        },
+        "news_plus_momentum": {
+          "accuracy": 0.49740450918106455,
+          "auc": 0.4929238784738692,
+          "auc_ci": [
+            0.4831962816909914,
+            0.5031423901883559
+          ],
+          "average_precision": 0.48980999893061233,
+          "balanced_accuracy": 0.495622110118493,
+          "balanced_accuracy_at_prior": 0.49633474517540555,
+          "base_rate": 0.48950182071744014,
+          "best_constant_accuracy": 0.5104981792825598,
+          "brier": 0.251555711459162,
+          "brier_prior": 0.24997041980583995,
+          "ece": 0.031353249315733904,
+          "macro_f1": 0.4927983358920166,
+          "majority_accuracy": 0.5104981792825598,
+          "n": 12907,
+          "top_decile_accuracy": 0.47947327652982186,
+          "top_decile_hit_rate": 0.5042602633617351
+        },
+        "volatility_only": {
+          "accuracy": 0.5009684667234834,
+          "auc": 0.5022881358904361,
+          "auc_ci": [
+            0.49454859706685356,
+            0.5113477383025447
+          ],
+          "average_precision": 0.496937376907098,
+          "balanced_accuracy": 0.4985789696882259,
+          "balanced_accuracy_at_prior": 0.4979798123927228,
+          "base_rate": 0.48950182071744014,
+          "best_constant_accuracy": 0.5104981792825598,
+          "brier": 0.25080892946735645,
+          "brier_prior": 0.24997041980583995,
+          "ece": 0.028781251662438345,
+          "macro_f1": 0.49314055990484895,
+          "majority_accuracy": 0.5104981792825598,
+          "n": 12907,
+          "top_decile_accuracy": 0.5113154172560113,
+          "top_decile_hit_rate": 0.5166279969064191
+        }
+      },
+      "stocks": 204,
+      "weeks": 16
+    },
+    "impact": {
+      "accuracy_gain_ci": [
+        0.009516316163271258,
+        0.01612079080779786
+      ],
+      "accuracy_gain_over_majority": 0.012794612794612803,
+      "auc_gain_over_momentum_only": -0.00014040907361390076,
+      "auc_gain_over_momentum_only_ci": [
+        -0.005723365127181754,
+        0.004631589204883323
+      ],
+      "auc_gain_over_news_only": 0.07604316492565033,
+      "auc_gain_over_news_only_ci": [
+        0.06704388241900935,
+        0.08753449203595066
+      ],
+      "auc_gain_over_volatility_only": 0.004203839231020412,
+      "auc_gain_over_volatility_only_ci": [
+        -0.004854788695964049,
+        0.012468654126477465
+      ],
+      "candidate": "logistic_text",
+      "horizon": "1d",
+      "models": {
+        "full": {
+          "accuracy": 0.7382716049382716,
+          "auc": 0.7370721051050322,
+          "auc_ci": [
+            0.7259363946773452,
+            0.7490519536812107
+          ],
+          "average_precision": 0.485788232121645,
+          "balanced_accuracy": 0.5540528130388672,
+          "balanced_accuracy_at_prior": 0.6727936042275529,
+          "base_rate": 0.2745230078563412,
+          "best_constant_accuracy": 0.7254769921436588,
+          "brier": 0.17634997069197608,
+          "brier_prior": 0.20077329672968425,
+          "ece": 0.05837730648973087,
+          "macro_f1": 0.5380396309816607,
+          "majority_accuracy": 0.7254769921436588,
+          "n": 13365,
+          "top_decile_accuracy": 0.955871353777113,
+          "top_decile_hit_rate": 0.5646970830216903
+        },
+        "momentum_only": {
+          "accuracy": 0.7377478488589599,
+          "auc": 0.7372125141786461,
+          "auc_ci": [
+            0.7258794415561208,
+            0.7511775809080591
+          ],
+          "average_precision": 0.4859941957719871,
+          "balanced_accuracy": 0.5675841577412034,
+          "balanced_accuracy_at_prior": 0.6682427058118732,
+          "base_rate": 0.2745230078563412,
+          "best_constant_accuracy": 0.7254769921436588,
+          "brier": 0.17586053655768485,
+          "brier_prior": 0.20077329672968425,
+          "ece": 0.053641951595728266,
+          "macro_f1": 0.5621368046783923,
+          "majority_accuracy": 0.7254769921436588,
+          "n": 13365,
+          "top_decile_accuracy": 0.9349289454001496,
+          "top_decile_hit_rate": 0.5632011967090501
+        },
+        "news_only": {
+          "accuracy": 0.7272727272727273,
+          "auc": 0.6610289401793819,
+          "auc_ci": [
+            0.65357687754517,
+            0.6694317863758087
+          ],
+          "average_precision": 0.4104941564151247,
+          "balanced_accuracy": 0.5186030216369961,
+          "balanced_accuracy_at_prior": 0.6185002826734023,
+          "base_rate": 0.2745230078563412,
+          "best_constant_accuracy": 0.7254769921436588,
+          "brier": 0.18838789446705986,
+          "brier_prior": 0.20077329672968425,
+          "ece": 0.037909596171869606,
+          "macro_f1": 0.4701800083471887,
+          "majority_accuracy": 0.7254769921436588,
+          "n": 13365,
+          "top_decile_accuracy": 0.8900523560209425,
+          "top_decile_hit_rate": 0.487658937920718
+        },
+        "news_plus_momentum": {
+          "accuracy": 0.7390946502057614,
+          "auc": 0.7376884152029266,
+          "auc_ci": [
+            0.7267176361439207,
+            0.7491910617111345
+          ],
+          "average_precision": 0.486914881270219,
+          "balanced_accuracy": 0.5711383625586598,
+          "balanced_accuracy_at_prior": 0.6729192555907266,
+          "base_rate": 0.2745230078563412,
+          "best_constant_accuracy": 0.7254769921436588,
+          "brier": 0.17437446177698301,
+          "brier_prior": 0.20077329672968425,
+          "ece": 0.04552911283207971,
+          "macro_f1": 0.5673895058171444,
+          "majority_accuracy": 0.7254769921436588,
+          "n": 13365,
+          "top_decile_accuracy": 0.9543754674644727,
+          "top_decile_hit_rate": 0.5676888556469708
+        },
+        "volatility_only": {
+          "accuracy": 0.7359521137298916,
+          "auc": 0.7328682658740118,
+          "auc_ci": [
+            0.7188321267286257,
+            0.7490578391479515
+          ],
+          "average_precision": 0.478282049663584,
+          "balanced_accuracy": 0.5582991544759546,
+          "balanced_accuracy_at_prior": 0.6564063052360019,
+          "base_rate": 0.2745230078563412,
+          "best_constant_accuracy": 0.7254769921436588,
+          "brier": 0.17779892680965897,
+          "brier_prior": 0.20077329672968425,
+          "ece": 0.05395259181550618,
+          "macro_f1": 0.5471267469111368,
+          "majority_accuracy": 0.7254769921436588,
+          "n": 13365,
+          "top_decile_accuracy": 0.9566192969334331,
+          "top_decile_hit_rate": 0.5617053103964099
+        }
+      },
+      "stocks": 204,
+      "weeks": 16
+    }
+  }
+}

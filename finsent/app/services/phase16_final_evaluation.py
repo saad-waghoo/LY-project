@@ -29,6 +29,7 @@ from finsent.app.services.model_comparison import classification_metrics, realiz
 from finsent.app.services.news_providers import NormalizedNewsArticle
 from finsent.app.services.phase13_research import macro_f1, to_jsonable
 from finsent.app.services.phase14_research import CALIBRATOR_VERSION, IdentityCalibrator, calibration_metrics
+from finsent.app.services.research_provenance import git_state, hf_model_revision
 from finsent.app.services.phase15_research import FINAL_HOLDOUT_V3_DATASET_ID, FINAL_HOLDOUT_V3_STATUS
 from finsent.app.services.research_dataset import ResearchCohortBuilder, ResearchCohortConfig, ResearchCohortSample
 from finsent.app.services.sentiment_intelligence import SentimentIntelligenceService
@@ -240,7 +241,8 @@ def environment_manifest(holdout_fingerprint: str) -> dict[str, Any]:
         "platform": platform.platform(),
         "packages": packages,
         "finbert_model_identifier": settings.model_name,
-        "finbert_model_revision": settings.model_name,
+        "finbert_model_revision": hf_model_revision(settings.model_name),
+        "git": git_state(),
         "device": device,
         "database_schema_version": SCHEMA_VERSION,
         "holdout_fingerprint": holdout_fingerprint,
@@ -436,7 +438,7 @@ def aggregate_finbert_pairs(pairs: list[tuple[NormalizedNewsArticle, ArticleAnal
 
 
 def past_price_bars(session: Session, sample: ResearchCohortSample) -> pd.DataFrame:
-    frame = PriceRepository(session).list_price_df(sample.instrument.ticker)
+    frame = PriceRepository(session).list_price_df(sample.instrument.ticker, dataset_id=FINAL_HOLDOUT_V3_DATASET_ID)
     if frame.empty:
         return frame
     work = frame.copy()
@@ -510,7 +512,7 @@ def persist_v2(
 
 
 def evaluate_event(session: Session, sample: ResearchCohortSample, experiment_id: int, signal_run_id: int | None) -> dict[str, Any]:
-    price_df = PriceRepository(session).list_price_df(sample.instrument.ticker)
+    price_df = PriceRepository(session).list_price_df(sample.instrument.ticker, dataset_id=FINAL_HOLDOUT_V3_DATASET_ID)
     event_service = EventStudyServiceV2(session=session)
     study_input = event_service.build_input(
         instrument=sample.instrument,

@@ -19,6 +19,7 @@ class NewsArticle(Base):
     source_provider: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     leaf_provider: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
     data_mode: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    dataset_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
     publisher: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
     canonical_url: Mapped[str | None] = mapped_column(String(1024), nullable=True, index=True)
     original_url: Mapped[str | None] = mapped_column(String(1024), nullable=True)

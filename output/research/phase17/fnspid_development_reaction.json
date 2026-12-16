@@ -1,0 +1,21 @@
+{
+  "eligible": 56357,
+  "any_opinion": {
+    "n": 35324,
+    "accuracy": 0.55477862076775,
+    "best_constant_accuracy": 0.5085494281508323,
+    "balanced_accuracy": 0.5522579208596404,
+    "auc": 0.5552038488779916,
+    "big_move_accuracy": 0.6302197802197802,
+    "big_move_n": 3640
+  },
+  "strong_opinion": {
+    "n": 13991,
+    "accuracy": 0.5616467729254521,
+    "best_constant_accuracy": 0.5074690872703881,
+    "balanced_accuracy": 0.5624299811348135,
+    "auc": 0.5551715342118011,
+    "big_move_accuracy": 0.6425826287471176,
+    "big_move_n": 1301
+  }
+}

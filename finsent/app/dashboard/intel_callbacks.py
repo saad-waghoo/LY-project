@@ -279,7 +279,7 @@ def _signal_card(engine: str, label: str | None, score: float | None, confidence
             html.Div("—" if score is None else f"{float(score):+.3f}", className=f"engine-score tone-{w.tone_of(score, threshold=0.02)}"),
             html.Div(
                 [
-                    html.Span("Confidence", className="mini-label"),
+                    html.Span("Reliability score", className="mini-label", title="How complete and consistent the inputs are. Not a probability of being right."),
                     html.Div(html.Div(className="conf-fill", style={"width": f"{(confidence_pct or 0) * 100:.0f}%"}), className="conf-track"),
                     html.Span("—" if confidence_pct is None else f"{confidence_pct * 100:.0f}%", className="mini-value"),
                 ],

@@ -212,6 +212,10 @@ class NewsRepository:
         )
 
 
+class DatasetCollisionError(RuntimeError):
+    """Raised when an import would overwrite price bars owned by another research dataset."""
+
+
 class PriceRepository:
     def __init__(self, session: Session) -> None:
         self.session = session
@@ -235,6 +239,13 @@ class PriceRepository:
             )
         ).scalars().all()
         existing_by_timestamp = {row.timestamp: row for row in existing_rows}
+        if dataset_id is not None:
+            owners = sorted({row.dataset_id for row in existing_rows if row.dataset_id and row.dataset_id != dataset_id})
+            if owners:
+                raise DatasetCollisionError(
+                    f"{ticker} bars for dataset {dataset_id!r} overlap bars owned by {owners}. "
+                    "Importing would silently change another experiment; use a separate research database."
+                )
 
         for timestamp, row in price_frame.iterrows():
             dt = timestamp.to_pydatetime()
@@ -260,12 +271,12 @@ class PriceRepository:
 
         self.session.flush()
 
-    def list_price_df(self, ticker: str) -> pd.DataFrame:
-        rows = self.session.execute(
-            select(PriceBar)
-            .where(PriceBar.ticker == ticker.upper())
-            .order_by(PriceBar.timestamp.asc())
-        ).scalars().all()
+    def list_price_df(self, ticker: str, *, dataset_id: str | None = None) -> pd.DataFrame:
+        """Return stored bars. Research callers must pass ``dataset_id`` so experiments stay isolated."""
+        stmt = select(PriceBar).where(PriceBar.ticker == ticker.upper())
+        if dataset_id is not None:
+            stmt = stmt.where(PriceBar.dataset_id == dataset_id)
+        rows = self.session.execute(stmt.order_by(PriceBar.timestamp.asc())).scalars().all()
         return pd.DataFrame(
             [
                 {

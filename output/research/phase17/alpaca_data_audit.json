@@ -1,0 +1,18 @@
+{
+  "articles": 44159,
+  "observations": 31323,
+  "development": 17750,
+  "test": 13573,
+  "development_stocks": 205,
+  "test_stocks": 204,
+  "development_sessions": 86,
+  "test_sessions": 74,
+  "stocks_without_observations": [
+    "GOOGL"
+  ],
+  "dropped_for_missing_price_history": {
+    "WBD": 38,
+    "EA": 8
+  },
+  "articles_per_observation": 1.4079430450467707
+}

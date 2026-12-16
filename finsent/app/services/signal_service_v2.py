@@ -17,7 +17,7 @@ from finsent.app.services.news_providers import NormalizedNewsArticle
 from finsent.app.services.provider_reliability import DataQualityAssessment
 from finsent.app.services.signal_engine_v2 import (
     ENGINE_NAME_V2,
-    ENGINE_VERSION_V2,
+    V2_2_CONFIG,
     SignalEngineV2,
     SignalInputV2,
     SignalNewsItemV2,
@@ -37,7 +37,7 @@ class SignalRunRecordV2:
 class SignalEngineV2Service:
     def __init__(self, *, session: Session | None = None, engine: SignalEngineV2 | None = None) -> None:
         self.session = session
-        self.engine = engine or SignalEngineV2()
+        self.engine = engine or SignalEngineV2(V2_2_CONFIG)
 
     def build_input(
         self,
@@ -83,6 +83,7 @@ class SignalEngineV2Service:
             instrument_id=instrument.id,
             provider_metadata=signal_input.provider_metadata,
             experiment_id=experiment_id,
+            engine_version=result.engine_version,
         )
         if reusable is not None:
             return reusable.id
@@ -92,7 +93,7 @@ class SignalEngineV2Service:
             experiment_id=experiment_id,
             generated_at=result.generated_at,
             engine_name=ENGINE_NAME_V2,
-            engine_version=ENGINE_VERSION_V2,
+            engine_version=result.engine_version,
             final_score=result.final_score,
             label=result.label,
             confidence=result.confidence,
@@ -112,6 +113,7 @@ class SignalEngineV2Service:
         instrument_id: int,
         provider_metadata: dict[str, Any],
         experiment_id: int | None,
+        engine_version: str,
     ) -> SignalRun | None:
         if provider_metadata.get("run_type") != "APPLICATION_LIVE_RUN":
             return None
@@ -121,7 +123,7 @@ class SignalEngineV2Service:
         stmt = select(SignalRun).where(
             SignalRun.instrument_id == instrument_id,
             SignalRun.engine_name == ENGINE_NAME_V2,
-            SignalRun.engine_version == ENGINE_VERSION_V2,
+            SignalRun.engine_version == engine_version,
         )
         stmt = stmt.where(SignalRun.experiment_id.is_(None)) if experiment_id is None else stmt.where(SignalRun.experiment_id == experiment_id)
         row = self.session.execute(stmt.order_by(SignalRun.generated_at.desc(), SignalRun.id.desc()).limit(1)).scalar_one_or_none()

@@ -37,7 +37,8 @@ Start with the four "Start here" docs. Everything else is reference material for
 
 The historical evaluation was preregistered and run once against a locked holdout. These docs record that process and its outcome.
 
-- Results: [Final Holdout Results](FINAL_HOLDOUT_RESULTS.md), [Phase 16 Final Evaluation](PHASE16_FINAL_EVALUATION.md)
+- Latest results: [Phase 17 Large-Scale Evaluation](PHASE17_LARGE_SCALE_EVALUATION.md)
+- Earlier results: [Final Holdout Results](FINAL_HOLDOUT_RESULTS.md), [Phase 16 Final Evaluation](PHASE16_FINAL_EVALUATION.md)
 - Protocol: [Final Evaluation Protocol](FINAL_EVALUATION_PROTOCOL.md), [Lookahead Prevention](LOOKAHEAD_PREVENTION.md), [Signal Tuning Policy](SIGNAL_TUNING_POLICY.md), [Research Reproducibility](RESEARCH_REPRODUCIBILITY.md)
 - Evaluation: [Evaluation Harness](EVALUATION_HARNESS.md), [Model Evaluation Metrics](MODEL_EVALUATION_METRICS.md), [Event Study V2](EVENT_STUDY_V2.md), [Historical Signal Evaluation](HISTORICAL_SIGNAL_EVALUATION.md), [Locked Cohort Evaluation](LOCKED_COHORT_EVALUATION.md), [Confidence Calibration](CONFIDENCE_CALIBRATION.md)
 - Experiments: [Gemini vs FinBERT Experiment](GEMINI_FINBERT_EXPERIMENT.md), [Signal V2 Parameter Search](SIGNAL_V2_PARAMETER_SEARCH.md), [Signal V2.1 Research Candidate](SIGNAL_V2_1_RESEARCH_CANDIDATE.md)

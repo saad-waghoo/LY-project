@@ -18,6 +18,7 @@ from finsent.app.services.signal_engine import CompositeSignalEngine
 from finsent.app.services.signal_engine_v2 import (
     ENGINE_NAME_V2,
     ENGINE_VERSION_V2,
+    ENGINE_VERSION_V2_2,
     SignalEngineV2,
     SignalInputV2,
     SignalNewsItemV2,
@@ -361,7 +362,7 @@ def test_v2_persists_distinct_engine_version_and_coexists(session) -> None:
 
     row = session.execute(select(SignalRun).where(SignalRun.id == record.persisted_run_id)).scalar_one()
     assert row.engine_name == ENGINE_NAME_V2
-    assert row.engine_version == ENGINE_VERSION_V2
+    assert row.engine_version == ENGINE_VERSION_V2_2
     assert row.experiment_id == 7
     assert row.future_component_json is not None
 
